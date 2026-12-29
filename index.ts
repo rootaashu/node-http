@@ -62,7 +62,7 @@ async function handleRequest(
 		return;
 	}
 
-	if (method === "GET" && path ==== "/api/info") {
+	if (method === "GET" && path === "/api/info") {
 		sendJSON(res, 200, {
 			name: "node-http",
 			runtime: "NOde.js",
@@ -71,32 +71,38 @@ async function handleRequest(
 		return;
 	}
 
+	        if (method === "POST" && path === "/api/echo") {
+            try {
+                const body = await readBody(req);
+                const data: unknown = JSON.parse(body);
 
-	if (method === "POST" && path === "/api/echo") {
-		try {
-			const body = await readBody(req);
-			const data: unknown = JSON.parse(body);
+                sendJSON(res, 200, {
+                    message: "Received your data",
+                    received: data
+                });
+            } catch (error) {
+                if (
+                    error instanceof Error &&
+                    error.message === "REQUEST_TOO_LARGE"
+                ) {
+                    sendJSON(res, 413, {
+                        error: "Request body too large"
+                    });
+                    return;
+                }
 
-			sendJSON(res, 200, {
-				message: "Received your data",
-				received: data 
-			});
-		} catch (error) {
-			if (
-				error instanceof Error &&
-				error.message  === "REQUEST_TOO_LARGE"
-			) {
-				sendJSON(res, 413, {
-					error: "request body too large"
-				});
-				return;
-			}
+                sendJSON(res, 400, {
+                    error: "Invalid JSON body"
+                });
+            }
 
+            return;
+        }
 
-	sendJSON(res, 404, {
-		error: "route not found"
-	});
-		}
+        sendJSON(res, 404, {
+            error: "Route not found"
+        });
+    }
 const server = createServer((req, res ) => {
 	handleRequest(req, res).catch((error:unknown) => {
 		console.error("request error:", error);
