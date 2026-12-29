@@ -97,4 +97,24 @@ async funcion handleRequest(
 		error: "route not found"
 	});
 		}
+const server = createServer((req, res ) => {
+	handleRequest(req, res).catch((error:unknown) => {
+		console.error("request error:", error);
+
+		if (!res.headerSent) {
+			sendJSON(res, 500, {
+				error: "Internal server error"
+			});
+		} else {
+			res.destroy();
+		}
+	});
+});
+
+
+const PORT = 3000;
+
+server.listen(PORT, () => {
+	console.log('Server running at http://localhost:${PORT}');
+});
 
