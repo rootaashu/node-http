@@ -33,3 +33,33 @@ async function readBody(req: IncomingMessage): Promise<string> {
 	return Buffer.concat(chunks).toString("utf-8");
 }
 
+async funcion handleRequest( 
+	 req: IncomingMessage,
+	 res: ServerResponse 
+			   ): Promise<void> {
+			  const method = req.method ?? "GET";
+	       const url = new URL(
+     req.url ?? "/",
+     'http://${req.headers.host ?? "localhost"}'
+	       );
+
+	  const path = url.pathname:
+
+	console.log('${method} ${path}');
+
+	if (method === "GET" && path === "/") {
+      		sendJSON(res, 200, {
+	message: "Welcome to our Node.js HTTP server!",
+	version: "1.0.0"
+		});
+		return;
+	}
+
+	if (method === "GET" && path === "/health") {
+		sendJSON(res, 200, {
+			status: "healthy"
+		});
+		return;
+	}
+
+
