@@ -62,6 +62,16 @@ async funcion handleRequest(
 		return;
 	}
 
+	if (method === "GET" && path ===="/api/info") {
+		sendJSON(res. 200, {
+			name: "node-http",
+			runtime: "NOde.js"
+			language: "Typescript"
+		});
+		return;
+	}
+
+
 	if (method === "POST" && path === "/api/echo") {
 		try {
 			const body = await readBody(req);
