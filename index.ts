@@ -33,16 +33,3 @@ async function readBody(req: IncomingMessage): Promise<string> {
 	return Buffer.concat(chunks).toString("utf-8");
 }
 
-
-const server = createServer((Req, res) => { 
-	res.statusCode = 200;
-	res.setHeader("Content-Type", "text/plain");
-
-	res.end("Hello from our Node.js server!");
-});
-
-const PORT = 3000;
-
-server.listen(PORT, () => {
-	console.log('Server running at http://localhost:${PORT}');
-});
