@@ -62,4 +62,29 @@ async funcion handleRequest(
 		return;
 	}
 
+	if (method === "POST" && path === "/api/echo") {
+		try {
+			const body = await readBody(req);
+			const data: unknown = JSON.parse(body);
+
+			sendJSON(res, 200, {
+				message: "Received your data",
+				recerived: data 
+			});
+		} catch (error) {
+			if (
+				error instanceof Error &&
+				error.message  === "Request too large"
+			) {
+				sendJSON(res, 413, {
+					error: "request body too large"
+				});
+				return;
+			}
+
+
+	sendJSON(res, 404, {
+		error: "route not found"
+	});
+		}
 
